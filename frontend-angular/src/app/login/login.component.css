@@ -1,0 +1,23 @@
+.login-container {
+  display: flex; /* establish flex container */
+  flex-direction: column; /* make main axis vertical */
+  justify-content: center; /* center items vertically, in this case */
+  align-items: center; /* center items horizontally, in this case */
+  height: calc(100% - 100px);
+  width: 100%;
+}
+
+.login-box {
+  width: calc(100% - 80px);
+}
+
+@media only screen and (min-width: 600px) {
+  .login-box {
+    width: 500px;
+  }
+}
+
+.login-header-image{
+  background-image:  url("/assets/icons/icon-128x128.png");
+  background-size: cover;
+}

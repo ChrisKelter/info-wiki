@@ -1,0 +1,15 @@
+<mat-dialog-content>
+  <mat-card-title>Ordner umbennen</mat-card-title>
+  <form [formGroup]="formGroup">
+    <mat-form-field class="matInput-full-width">
+      <input matInput placeholder="Name" formControlName="name" [errorStateMatcher]="matcher">
+      <mat-error *ngIf="formGroup.get('name').hasError('nameExists')">
+        Ein Ordner mit diesem Namen existiert bereits.
+      </mat-error>
+    </mat-form-field>
+    <div class="create-folder-buttons">
+      <button mat-button color="primary" [disabled]="!formGroup.valid" (click)="save()">Speichern</button>
+      <button mat-button (click)="close()">Abbrechen</button>
+    </div>
+  </form>
+</mat-dialog-content>

@@ -1,0 +1,25 @@
+.breadcrumb {
+  width: calc(100% - 100px);
+}
+
+.table-icon {
+  width: 30px;
+  padding-right: 5px;
+}
+
+.table-name {
+  cursor: default;
+}
+
+.notApproved {
+  color: #d0d0d0;
+}
+
+.checkbox-td {
+  width: 35px;
+}
+
+.notDownloadable {
+  /*color: #d0d0d0;*/
+  /*font-style: italic;*/
+}

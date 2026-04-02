@@ -1,0 +1,57 @@
+<div class="contact-container">
+  <h2>Kontakt bei fehlgeschlagener Anmeldung</h2>
+  <p>
+    Vermutlich konnte dein Studentenstatus nicht eindeutig bestätigt werden.
+    Bitte fülle das Formular inkl. einer kleinen Nachricht aus, unser Team wird sich dann mit dir in Verbindung setzen.
+  </p>
+  <form [formGroup]="formGroup">
+    <mat-form-field class="matInput-full-width">
+      <input matInput type="text" placeholder="Name" required formControlName="name" [maxLength]="maxLength">
+      <mat-hint align="end">{{formGroup.get('name').value?.length}} / {{maxLength}}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <input matInput type="email" placeholder="Email" required formControlName="email" [maxlength]="maxLength">
+      <mat-hint align="end">{{formGroup.get('email').value?.length}} / {{maxLength}}</mat-hint>
+      <mat-error *ngIf="formGroup.get('email').hasError('email') && !formGroup.get('email').hasError('required')">
+        Bitte eine gültige Email-Adresse angeben
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <input matInput type="text" placeholder="C-Kennung" required formControlName="c_id" [maxLength]="maxLengthCID">
+      <mat-hint align="end">{{formGroup.get('c_id').value?.length}} / {{maxLengthCID}}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <ngx-mat-file-input formControlName="file" required placeholder="Aktuelle Studienbestätigung mit Amtssignatur" [accept]="'.pdf'"></ngx-mat-file-input>
+      <mat-icon matSuffix>task</mat-icon>
+      <mat-hint align="end">max. Dateigröße: {{maxSize | byteFormat}}</mat-hint>
+      <mat-error *ngIf="formGroup.get('file').hasError('maxContentSize')">
+        Die PDF-Datei darf nicht größer sein als {{formGroup.get('file')?.getError('maxContentSize').maxSize | byteFormat}} ({{formGroup.get('file')?.getError('maxContentSize').actualSize
+        | byteFormat}}).
+      </mat-error>
+      <mat-error *ngIf="formGroup.get('file').hasError('fileType')">Bitte die Studienbestätigung als PDF-Datei auswählen</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <textarea matInput placeholder="Nachricht" required rows="3" formControlName="message" [maxLength]="maxLengthMessage"></textarea>
+      <mat-hint align="end">{{formGroup.get('message').value?.length}} / {{maxLengthMessage}}</mat-hint>
+    </mat-form-field>
+
+    <div class="buttons-frame">
+      <button mat-raised-button color="primary" [disabled]="!formGroup.valid" (click)="initSendForm()">Senden</button>
+      <button mat-button (click)="doClose()">Abbrechen</button>
+    </div>
+
+    <ngx-invisible-recaptcha #captchaElem
+                             [ngModelOptions]="{standalone: true}"
+                             [badge]="'bottomleft'"
+                             [theme]="captchaTheme"
+                             [siteKey]="siteKey"
+                             [useGlobalDomain]="false"
+                             [(ngModel)]="recaptcha">
+    </ngx-invisible-recaptcha>
+  </form>
+</div>
+

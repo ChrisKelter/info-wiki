@@ -1,0 +1,50 @@
+<mat-dialog-content>
+  <mat-tab-group dynamicHeight>
+    <mat-tab label="Datei laden" [disabled]="inProgress">
+      <form [formGroup]="formGroupSingle">
+        <mat-form-field class="matInput-full-width">
+          <input matInput placeholder="Name" formControlName="name">
+          <mat-hint>Optional, sonst wird Dateiname verwendet</mat-hint>
+        </mat-form-field>
+        <mat-form-field class="matInput-full-width">
+          <ngx-mat-file-input formControlName="file" placeholder="Datei"></ngx-mat-file-input>
+          <mat-icon matSuffix>cloud_upload</mat-icon>
+        </mat-form-field>
+        <div class="file-buttons" *ngIf="!inProgress">
+          <button mat-button color="primary" [disabled]="!formGroupSingle.valid" (click)="saveSingle()">Speichern
+          </button>
+          <button mat-button (click)="close()">Abbrechen</button>
+        </div>
+        <div *ngIf="inProgress">
+          <mat-progress-bar
+            color="primary"
+            mode="determinate"
+            [value]="progress">
+          </mat-progress-bar>
+          <span class="uplaod-status-hint">Datei wird geladen...</span>
+        </div>
+      </form>
+    </mat-tab>
+    <mat-tab label="Dateien laden" [disabled]="inProgress">
+      <form [formGroup]="formGroupMultiple">
+        <mat-form-field class="matInput-full-width">
+          <ngx-mat-file-input formControlName="files" placeholder="Dateien" multiple></ngx-mat-file-input>
+          <mat-icon matSuffix>cloud_upload</mat-icon>
+        </mat-form-field>
+        <div class="file-buttons" *ngIf="!inProgress">
+          <button mat-button color="primary" [disabled]="!formGroupMultiple.valid" (click)="saveMultiple()">Speichern
+          </button>
+          <button mat-button (click)="close()">Abbrechen</button>
+        </div>
+        <div *ngIf="inProgress">
+          <mat-progress-bar
+            color="primary"
+            mode="determinate"
+            [value]="progress">
+          </mat-progress-bar>
+          <span class="uplaod-status-hint">Dateien werden geladen...</span>
+        </div>
+      </form>
+    </mat-tab>
+  </mat-tab-group>
+</mat-dialog-content>

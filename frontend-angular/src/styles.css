@@ -1,0 +1,92 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/*
+  Mat Input Full width
+*/
+.matInput-full-width {
+  width: 100%;
+}
+
+
+/* OLD MAIN CONTAINER */
+.main-container {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative;
+  margin: 10px 30px;
+}
+
+.main-table {
+  width: 100%;
+}
+
+
+/* NEW MAIN Controller */
+.new-main-container {
+  margin: 10px 20px 0 20px;
+  height: calc(100% - 150px);
+}
+
+/* NEW Table without pagination */
+.new-table-container {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 100%;
+  overflow: auto;
+}
+
+/* NEW Table with pagination */
+.new-table-pagination-container {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 100%;
+}
+
+.new-table-pagination-container .new-table-container {
+  max-height: calc(100% - 70px);
+}
+
+/* Menu for new table */
+.new-table-menu-container {
+  display: flex!important;
+  flex-direction: column !important;
+  max-height: 100%;
+}
+
+@media (prefers-color-scheme: light) {
+  .new-table-menu-container{
+    background-color: #ffffff;
+  }
+}
+
+.new-table-container .new-table-menu-container {
+  max-height: calc(100% - 50px)!important;
+}
+
+.new-table-menu {
+  height: 40px;
+  display: flex;
+  width: calc(100% - 10px);
+  flex-wrap: wrap;
+  padding: 5px;
+  align-items: center;
+}
+
+.new-table-menu-item {
+  margin-right: 10px;
+}
+
+.fill-remaining-space {
+  /* This fills the remaining space, by using flexbox.
+     Every toolbar row uses a flexbox row layout. */
+  flex: 1 1 auto;
+}

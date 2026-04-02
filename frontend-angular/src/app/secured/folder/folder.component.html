@@ -1,0 +1,163 @@
+<mat-toolbar>
+  <app-breadcrumb *ngIf="breadcrumb" [breadcrumb]="breadcrumb" class="breadcrumb"></app-breadcrumb>
+  <span class="fill-remaining-space"></span>
+  <button mat-button [matMenuTriggerFor]="menu" aria-label="Add menu" *ngIf="folder || authService.isAdmin()">
+    <mat-icon>add</mat-icon>
+    <span>Neu</span>
+  </button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item (click)="openCreateFolderDialog()">
+      <mat-icon>create_new_folder</mat-icon>
+      <span>Neuer Ordner</span>
+    </button>
+    <button mat-menu-item (click)="openUploadFilesDialog()" *ngIf="folderId">
+      <mat-icon>cloud_upload</mat-icon>
+      <span>Dateien laden</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<!--
+<div class="main-container">
+  <mat-card>
+    <div class="table-menu">
+      <button fxHide.xs mat-button class="table-menu-item"
+              *ngIf="authService.isAdmin()"
+              [disabled]="selectedItems.selected.length<1"
+              (click)="onMoveSelected()">
+        <mat-icon>open_with</mat-icon>
+        Auswahl verschieben
+      </button>
+      <button fxHide.gt-xs mat-icon-button class="table-menu-item"
+              *ngIf="authService.isAdmin()"
+              [disabled]="selectedItems.selected.length < 1"
+              (click)="onMoveSelected()">
+        <mat-icon>open_with</mat-icon>
+      </button>
+
+      <button fxHide.xs mat-button class="table-menu-item" [disabled]="selectedItems.selected.length<1" (click)="onDownloadSelected()">
+        <mat-icon>cloud_download</mat-icon>
+        Auswahl herunterladen
+      </button>
+      <button fxHide.gt-xs mat-icon-button class="table-menu-item" [disabled]="selectedItems.selected.length < 1" (click)="onDownloadSelected()">
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+    </div>
+
+
+  </mat-card>
+</div>
+-->
+<div class="new-main-container">
+  <div class="mat-elevation-z8 new-table-menu-container">
+    <div class="new-table-menu">
+      <button fxHide.xs mat-button class="new-table-menu-item"
+              *ngIf="authService.isAdmin()"
+              [disabled]="selectedItems.selected.length<1"
+              (click)="onMoveSelected()">
+        <mat-icon>open_with</mat-icon>
+        Auswahl verschieben
+      </button>
+      <button fxHide.gt-xs mat-icon-button class="new-table-menu-item"
+              *ngIf="authService.isAdmin()"
+              [disabled]="selectedItems.selected.length < 1"
+              (click)="onMoveSelected()">
+        <mat-icon>open_with</mat-icon>
+      </button>
+
+      <button fxHide.xs mat-button class="new-table-menu-item" [disabled]="selectedItems.selected.length<1" (click)="onDownloadSelected()">
+        <mat-icon>cloud_download</mat-icon>
+        Auswahl herunterladen
+      </button>
+      <button fxHide.gt-xs mat-icon-button class="new-table-menu-item" [disabled]="selectedItems.selected.length < 1" (click)="onDownloadSelected()">
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+    </div>
+
+    <div class="new-table-container">
+      <table mat-table [dataSource]="dataSource" matSort class="main-table" matSortActive="name" matSortDirection="asc">
+
+        <!-- Select Column -->
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef class="checkbox-td">
+            <mat-checkbox (change)="$event ? masterToggle() : null"
+                          [checked]="selectedItems.hasValue() && isAllSelected()"
+                          [indeterminate]="selectedItems.hasValue() && !isAllSelected()"
+                          [aria-label]="checkboxLabel()">
+            </mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let row" class="checkbox-td">
+            <mat-checkbox (click)="$event.stopPropagation()"
+                          (change)="$event ? selectedItems.toggle(row) : null"
+                          [checked]="selectedItems.isSelected(row)"
+                          [aria-label]="checkboxLabel(row)">
+            </mat-checkbox>
+          </td>
+        </ng-container>
+
+        <!-- Icon Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef class="table-icon"></th>
+          <td mat-cell *matCellDef="let element" class="table-icon"
+              [class.notApproved]="!element.approved"
+              [class.notDownloadable]="!element.downloadable">
+            <ng-container *ngIf="element.type === 'FOLDER'">
+              <mat-icon *ngIf="element.downloadable">folder</mat-icon>
+              <mat-icon *ngIf="!element.downloadable">folder_open</mat-icon>
+            </ng-container>
+            <mat-icon *ngIf="element.type === 'FILE'" [class.notApproved]="!element.approved">insert_drive_file
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Name</th>
+          <td mat-cell
+              class="table-name"
+              *matCellDef="let element"
+              [class.notApproved]="!element.approved"
+              [class.notDownloadable]="!element.downloadable"
+              (click)="doNavigate(element)"
+              (contextmenu)="onContextMenu($event, element)">{{element.name}}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div style="visibility: hidden; position: fixed"
+     [style.left]="contextMenuPosition.x"
+     [style.top]="contextMenuPosition.y"
+     [matMenuTriggerFor]="contextMenu">
+</div>
+<mat-menu #contextMenu="matMenu">
+  <ng-template matMenuContent let-element="element">
+    <button mat-menu-item (click)="doDownloadContent(element)" *ngIf="element.downloadable">
+      <mat-icon>cloud_download</mat-icon>
+      <span>Herunterladen</span>
+    </button>
+    <ng-container *ngIf="authService.isAdmin()">
+      <mat-divider *ngIf="element.downloadable"></mat-divider>
+      <button *ngIf="!element.approved" mat-menu-item (click)="onContextMenuApprove(element)">
+        <mat-icon>check_circle</mat-icon>
+        <span>Akzeptieren</span>
+      </button>
+      <button mat-menu-item (click)="onContextMenuMove(element)">
+        <mat-icon>open_with</mat-icon>
+        <span>Verschieben</span>
+      </button>
+      <button mat-menu-item (click)="onContextMenuRename(element)">
+        <mat-icon>edit</mat-icon>
+        <span>Umbennen</span>
+      </button>
+      <button mat-menu-item (click)="onContextMenuRemove(element)">
+        <mat-icon>delete</mat-icon>
+        <span>Löschen</span>
+      </button>
+    </ng-container>
+  </ng-template>
+</mat-menu>

@@ -1,0 +1,17 @@
+.buttons-frame {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-top: 15px;
+}
+
+.buttons-frame button {
+  margin-left: 10px;
+}
+
+textarea {
+  resize: none!important;
+}
+
+.contact-container {
+  max-width: 600px;
+}

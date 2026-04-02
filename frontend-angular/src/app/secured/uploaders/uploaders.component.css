@@ -1,0 +1,8 @@
+.count-td {
+  width: 100px;
+}
+
+.date-range ::ng-deep .mat-form-field {
+  padding-top: 8px;
+  font-size: 14px;
+}

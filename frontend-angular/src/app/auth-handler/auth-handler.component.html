@@ -1,0 +1,10 @@
+<div class="container">
+  <mat-card class="box">
+    <mat-card-header>
+      <mat-card-title *ngIf="login">Verarbeite Anmeldung</mat-card-title>
+      <mat-card-title *ngIf="logout">Verarbeite Abmeldung</mat-card-title>
+      <mat-card-subtitle>Bitte warten, sie werden in kürze weitergeleitet</mat-card-subtitle>
+    </mat-card-header>
+    <mat-progress-bar mode="buffer"></mat-progress-bar>
+  </mat-card>
+</div>

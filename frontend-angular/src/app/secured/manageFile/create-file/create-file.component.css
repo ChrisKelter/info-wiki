@@ -1,0 +1,16 @@
+.file-buttons button {
+  margin-right: 10px;
+}
+
+.file-buttons {
+  margin-top: 10px;
+}
+
+.mat-form-field {
+  margin-top: 10px;
+}
+
+.uplaod-status-hint {
+  margin-top: 5px;
+  font-size: small;
+}

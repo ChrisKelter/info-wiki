@@ -1,0 +1,40 @@
+.menu-titel, .menu-title-mobile-hide {
+  display: flex;
+  align-items: center;
+}
+
+.menu-title-text {
+  margin-right: 10px;
+}
+
+.menu-title-img {
+  width: 150px;
+}
+
+.menu-search, .menu-search-mobile-show  {
+  height: 50px;
+  width: 500px;
+}
+
+.menu-search ::ng-deep .mat-form-field, .menu-search-mobile-show ::ng-deep .mat-form-field {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+@media only screen and (max-width: 600px) {
+  .menu-search {
+    display: none!important;
+  }
+
+  .menu-search-mobile-show {
+    font-size: 14px;
+    height: 50px;
+    width: 500px;
+  }
+
+  .menu-title-mobile-hide {
+    display: none;
+  }
+}
+
+

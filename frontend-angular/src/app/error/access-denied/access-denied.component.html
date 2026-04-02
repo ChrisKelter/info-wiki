@@ -1,0 +1,16 @@
+<mat-toolbar>
+  <span>Fehler: Zugriff verweigert</span>
+</mat-toolbar>
+<div class="main-container">
+  <mat-card>
+    <p> Sie haben nicht die Berechtigung auf die URL "{{requestedUrl}}" aufzurufen.</p>
+    Sie sind aktuell als "{{authService.getUsername()}}" angemeldet und haben folgende Berechtigungen:
+    <ul>
+      <li *ngFor="let role of authService.getRoles()">{{role}}</li>
+    </ul>
+    <p>Bitte navigieren sie zur Startseite</p>
+    <div>
+      <button color="primary" mat-button [routerLink]="'/home'">Startseite</button>
+    </div>
+  </mat-card>
+</div>

@@ -1,0 +1,43 @@
+<mat-dialog-content>
+  <mat-card-title>Benutzer Bearbeiten</mat-card-title>
+  <form [formGroup]="formGroup">
+    <mat-form-field class="matInput-full-width">
+      <input matInput placeholder="Benutzername" formControlName="username" readonly>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <input matInput placeholder="Vorname" formControlName="firstName" required>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <input matInput placeholder="Nachname" formControlName="lastName" required>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <input matInput placeholder="Email" formControlName="email" required>
+      <mat-error *ngIf="formGroup.get('email').hasError('email') && !formGroup.get('email').hasError('required')">
+        Bitte eine gültige Email-Adresse eingeben
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="matInput-full-width">
+      <mat-label>Berechtigungen</mat-label>
+      <mat-select formControlName="roles" multiple>
+        <mat-option *ngFor="let role of roles" [value]="role">{{role}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-slide-toggle
+      name="enabled"
+      id="enabled"
+      formControlName="enabled"
+      color="primary">Account aktiv
+    </mat-slide-toggle>
+
+
+    <div class="dialog-action-buttons">
+      <button mat-button color="primary" [disabled]="!formGroup.valid" (click)="save()">Speichern</button>
+      <button mat-button (click)="close()">Abbrechen</button>
+    </div>
+  </form>
+</mat-dialog-content>

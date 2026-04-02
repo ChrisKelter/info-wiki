@@ -1,0 +1,19 @@
+.approve-breadcrumb-container {
+  flex-wrap: wrap;
+}
+
+.approve-breadcrumb {
+  display: flex;
+  align-items: center;
+  color: gray;
+}
+
+
+.filename {
+  color: black;
+  font-weight: bold;
+}
+
+.checkbox-td {
+  width: 35px;
+}

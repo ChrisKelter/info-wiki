@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>Dateien / Ordner verschieben </h2>
+<mat-dialog-content>
+  <p>
+    {{selectedFolders.length > 0 ? selectedFolders.length + " Ordner" : ""}}
+    {{selectedFolders.length > 0 && selectedFiles.length > 0 ? " und " : ""}}
+    {{selectedFiles.length == 1 ? "1 Datei" : ""}}
+    {{selectedFiles.length > 1 ? selectedFiles.length + " Dateien" : ""}}
+    verschieben</p>
+  <mat-form-field appearance="fill">
+    <mat-label>Zielordner</mat-label>
+    <mat-select [formControl]="formControl">
+      <mat-select-trigger>
+        {{formControl.value ? formControl.value.fullname : ''}}
+      </mat-select-trigger>
+      <mat-option *ngFor="let folder of folders" [value]="folder">
+        <ng-container *ngIf="folder.depth>1">
+          <span class="placeholder" *ngFor="let i of [].constructor(folder.depth-1)">&nbsp;</span>
+        </ng-container>
+        <mat-icon *ngIf="folder.depth>0">subdirectory_arrow_right</mat-icon>
+
+        {{folder.name}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button color="primary" [disabled]="formControl.value==null" (click)="doMove()"> Verschieben</button>
+  <button mat-button mat-dialog-close>Abbrechen</button>
+</mat-dialog-actions>

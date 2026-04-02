@@ -1,0 +1,25 @@
+<div class="breadcrum breadcrum-frame" id="breadcrum" (resized)="onBreadcrumbResize($event)">
+  <button mat-icon-button [routerLink]="['/folder']">
+    <mat-icon>home</mat-icon>
+  </button>
+
+  <div class="breadcrum" *ngIf="isTextOverflow()">
+    <mat-icon>keyboard_arrow_right</mat-icon>
+    <button mat-icon-button [matMenuTriggerFor]="breadcrumbMenu" aria-label="Example icon-button with a menu">
+      <mat-icon>more_horiz</mat-icon>
+    </button>
+    <mat-menu #breadcrumbMenu="matMenu">
+      <button mat-menu-item *ngFor="let sub of breadcrumbSub" [routerLink]="['/folder/' + sub.id]">
+        {{sub.name}}
+      </button>
+    </mat-menu>
+  </div>
+
+
+  <div id="breadcrum-child">
+    <div *ngFor="let folder of breadcrumb" class="breadcrum breadcrumb-elements">
+      <mat-icon>keyboard_arrow_right</mat-icon>
+      <button class="breadcrum-button" mat-button [routerLink]="['/folder/' + folder.id]">{{folder.name}}</button>
+    </div>
+  </div>
+</div>

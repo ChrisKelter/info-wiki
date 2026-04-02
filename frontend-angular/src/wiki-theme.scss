@@ -1,0 +1,39 @@
+@import '~@angular/material/theming';
+
+@include mat-core();
+
+
+$palette-primary: (
+  main: #003362,
+  lighter: #b3c2d0,
+  darker: #002046,
+  200: #003362, // For slide toggle,
+  contrast : (
+    main: $light-primary-text,
+    lighter: $dark-primary-text,
+    darker: $light-primary-text,
+  )
+);
+$wiki-primary: mat-palette($palette-primary, main, lighter, darker);
+
+$palette-accent: (
+  main: #f29400,
+  lighter: #fbdfb3,
+  darker: #ec7700,
+  200: #f29400, // For slide toggle,
+  contrast : (
+    main: $dark-primary-text,
+    lighter: $dark-primary-text,
+    darker: $dark-primary-text,
+  )
+);
+$wiki-accent: mat-palette($palette-accent, main, lighter, darker);
+
+$wiki-theme: mat-light-theme($wiki-primary, $wiki-accent);
+$wiki-dark-theme: mat-dark-theme($wiki-primary, $wiki-accent);
+
+@include angular-material-theme($wiki-theme);
+
+@media (prefers-color-scheme: dark) {
+  @include angular-material-theme($wiki-dark-theme);
+}

@@ -1,0 +1,4 @@
+<app-menu [properties]="menuProperties"
+          (searchValueEvent)="doFilter($event)"
+          [events]="eventsSubject"></app-menu>
+<router-outlet (activate)='onActivate($event)'></router-outlet>

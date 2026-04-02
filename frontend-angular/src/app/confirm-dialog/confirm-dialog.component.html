@@ -1,0 +1,8 @@
+<mat-dialog-content>
+  <mat-card-title>{{title}}</mat-card-title>
+  <div [innerHTML]="text"></div>
+  <div class="buttons-frame">
+    <button mat-button color="primary" (click)="doAgree()">{{agree}}</button>
+    <button mat-button (click)="doCancel()">{{cancel}}</button>
+  </div>
+</mat-dialog-content>

@@ -1,0 +1,58 @@
+ <mat-toolbar color="primary" *ngIf="!authService.isAuthenticated()">
+  <div [routerLink]="'home'" class="menu-titel">
+    <div class="menu-title-text">Informatik Wiki</div>
+  </div>
+</mat-toolbar>
+
+<mat-toolbar color="primary" *ngIf="authService.isAuthenticated()">
+  <div [routerLink]="'home'" class="menu-titel" [className]="menuTitleClass">
+    <div class="menu-title-text">Informatik Wiki</div>
+  </div>
+  <div class="fill-remaining-space"></div>
+
+  <div class="menu-search" *ngIf="properties.searchField" [className]="searchFieldClass">
+    <mat-form-field color="primary" class="matInput-full-width">
+      <mat-icon matSuffix fxHide.xs="">search</mat-icon>
+      <input type="search" (keyup)="applyFilter($event)" [(ngModel)]="searchValue" matInput [placeholder]="properties.searchFieldPlaceholder" />
+    </mat-form-field>
+  </div>
+
+  <div class="fill-remaining-space"></div>
+  <!-- Mobile Search-icon -->
+  <button mat-icon-button fxHide.gt-xs="" (click)="toggleFilterInput()">
+    <mat-icon>search</mat-icon>
+  </button>
+  <!-- Files to approve icon -->
+  <button mat-icon-button *ngIf="authService.isAdmin() && approveFiles > 0" [routerLink]="['/approve']">
+    <mat-icon matBadge="{{approveFiles}}" matBadgeColor="warn">notifications</mat-icon>
+  </button>
+  <div>
+    <!-- Desktop menu button -->
+    <button mat-button [matMenuTriggerFor]="menu" fxHide.xs="" fxHide.sm="">
+      {{currentUser?.firstName + ' ' + currentUser?.lastName}}
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <!-- Mobile Menu button -->
+    <button mat-icon-button [matMenuTriggerFor]="menu" fxHide.gt-sm="">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item disabled fxHide.gt-sm="">
+        {{currentUser?.firstName + ' ' + currentUser?.lastName}}
+      </button>
+      <button mat-menu-item *ngIf="authService.isAdmin()" [routerLink]="['manage-users']">
+        <mat-icon>account_box</mat-icon>
+        <span>Benutzerverwaltung</span>
+      </button>
+      <button mat-menu-item *ngIf="authService.isAdmin()" [routerLink]="['uploaders']">
+        <mat-icon>backup</mat-icon>
+        <span>Uploader</span>
+      </button>
+      <mat-divider *ngIf="authService.isAdmin()" ></mat-divider>
+      <button mat-menu-item (click)="doLogout()">
+        <mat-icon>power_settings_new</mat-icon>
+        <span>Abmelden</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
